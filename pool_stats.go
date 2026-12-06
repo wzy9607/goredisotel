@@ -8,7 +8,7 @@ import (
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/metric"
-	semconv "go.opentelemetry.io/otel/semconv/v1.43.0"
+	semconv "go.opentelemetry.io/otel/semconv/v1.45.0"
 
 	"github.com/redis/go-redis/v9"
 )
@@ -67,7 +67,7 @@ func reportPoolStats(rdb *redis.Client, conf *config) error {
 				metric.WithAttributeSet(poolAttrs))
 			observer.ObserveInt64(instruments.connIdleMin, int64(redisConf.MinIdleConns),
 				metric.WithAttributeSet(poolAttrs))
-			observer.ObserveInt64(instruments.connMax, int64(redisConf.PoolSize),
+			observer.ObserveInt64(instruments.connLmt, int64(redisConf.PoolSize),
 				metric.WithAttributeSet(poolAttrs))
 			observer.ObserveInt64(instruments.connTimeouts, int64(stats.Timeouts),
 				metric.WithAttributeSet(poolAttrs))
@@ -85,7 +85,7 @@ func reportPoolStats(rdb *redis.Client, conf *config) error {
 		instruments.connCount,
 		instruments.connIdleMax,
 		instruments.connIdleMin,
-		instruments.connMax,
+		instruments.connLmt,
 		instruments.connTimeouts,
 		instruments.connHitCount,
 		instruments.connMissCount,

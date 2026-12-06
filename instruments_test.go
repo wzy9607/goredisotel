@@ -17,7 +17,7 @@ func Test_newPoolStatsInstruments(t *testing.T) {
 	assert.NotNil(t, got.connCount)
 	assert.NotNil(t, got.connIdleMax)
 	assert.NotNil(t, got.connIdleMin)
-	assert.NotNil(t, got.connMax)
+	assert.NotNil(t, got.connLmt)
 	assert.NotNil(t, got.connPendingRequests)
 	assert.NotNil(t, got.connTimeouts)
 	assert.NotNil(t, got.connWaitTime)

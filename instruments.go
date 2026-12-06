@@ -4,18 +4,18 @@ import (
 	"fmt"
 
 	"go.opentelemetry.io/otel/metric"
-	"go.opentelemetry.io/otel/semconv/v1.43.0/dbconv"
+	"go.opentelemetry.io/otel/semconv/v1.45.0/dbconv"
 )
 
 // db.client.connection.create_time and db.client.connection.use_time are recorded using hooks.
 // todo custom redis.PoolStats Hits, Misses counters
 type poolStatsInstruments struct {
-	connCount           metric.Int64ObservableUpDownCounter
-	connIdleMax         metric.Int64ObservableUpDownCounter
-	connIdleMin         metric.Int64ObservableUpDownCounter
-	connMax             metric.Int64ObservableUpDownCounter
+	connCount           dbconv.ClientConnectionCountObservable
+	connIdleMax         dbconv.ClientConnectionIdleMaxObservable
+	connIdleMin         dbconv.ClientConnectionIdleMinObservable
+	connLmt             dbconv.ClientConnectionLimitObservable
 	connPendingRequests metric.Int64UpDownCounter
-	connTimeouts        metric.Int64ObservableCounter
+	connTimeouts        dbconv.ClientConnectionTimeoutsObservable
 	connWaitTime        metric.Float64Histogram
 
 	connHitCount      metric.Int64ObservableCounter
@@ -60,10 +60,10 @@ func newPoolStatsInstruments(meter metric.Meter) (*poolStatsInstruments, error) 
 			dbconv.ClientConnectionIdleMinObservable{Int64ObservableUpDownCounter: nil}.Name(), err)
 	}
 
-	connMax, err := dbconv.NewClientConnectionMaxObservable(meter)
+	connLmt, err := dbconv.NewClientConnectionLimitObservable(meter)
 	if err != nil {
 		return nil, fmt.Errorf("failed to create %s instrument: %w",
-			dbconv.ClientConnectionMaxObservable{Int64ObservableUpDownCounter: nil}.Name(), err)
+			dbconv.ClientConnectionLimitObservable{Int64ObservableUpDownCounter: nil}.Name(), err)
 	}
 
 	connPendingRequests, err := dbconv.NewClientConnectionPendingRequests(meter)
@@ -115,12 +115,12 @@ func newPoolStatsInstruments(meter metric.Meter) (*poolStatsInstruments, error) 
 	}
 
 	return &poolStatsInstruments{
-		connCount:           connCount.Inst(),
-		connIdleMax:         connIdleMax.Inst(),
-		connIdleMin:         connIdleMin.Inst(),
-		connMax:             connMax.Inst(),
+		connCount:           connCount,
+		connIdleMax:         connIdleMax,
+		connIdleMin:         connIdleMin,
+		connLmt:             connLmt,
 		connPendingRequests: connPendingRequests.Inst(),
-		connTimeouts:        connTimeouts.Inst(),
+		connTimeouts:        connTimeouts,
 		connWaitTime:        connWaitTime.Inst(),
 		connHitCount:        connHitCount,
 		connMissCount:       connMissCount,

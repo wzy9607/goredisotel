@@ -16,8 +16,8 @@ import (
 	"go.opentelemetry.io/otel/sdk/metric/metricdata/metricdatatest"
 	sdktrace "go.opentelemetry.io/otel/sdk/trace"
 	"go.opentelemetry.io/otel/sdk/trace/tracetest"
-	semconv "go.opentelemetry.io/otel/semconv/v1.43.0"
-	"go.opentelemetry.io/otel/semconv/v1.43.0/dbconv"
+	semconv "go.opentelemetry.io/otel/semconv/v1.45.0"
+	"go.opentelemetry.io/otel/semconv/v1.45.0/dbconv"
 
 	"github.com/redis/go-redis/v9"
 )
@@ -292,6 +292,9 @@ func Test_clientHook_ProcessHook(t *testing.T) { //nolint:maintidx,gocognit //ta
 				assertUseTime(t, sm.Metrics[1], []attribute.KeyValue{
 					semconv.DBSystemNameRedis,
 					semconv.DBClientConnectionPoolName("10.1.1.1:6379/3"),
+					semconv.DBNamespace("3"),
+					semconv.ServerAddress("10.1.1.1"),
+					semconv.ServerPort(6379),
 					attribute.String("status", "ok"),
 				})
 			},
@@ -342,6 +345,9 @@ func Test_clientHook_ProcessHook(t *testing.T) { //nolint:maintidx,gocognit //ta
 				assertUseTime(t, sm.Metrics[1], []attribute.KeyValue{
 					semconv.DBSystemNameRedis,
 					semconv.DBClientConnectionPoolName("10.1.1.1:6379/3"),
+					semconv.DBNamespace("3"),
+					semconv.ServerAddress("10.1.1.1"),
+					semconv.ServerPort(6379),
 					attribute.String("status", "ok"),
 				})
 			},
@@ -393,6 +399,9 @@ func Test_clientHook_ProcessHook(t *testing.T) { //nolint:maintidx,gocognit //ta
 				assertUseTime(t, sm.Metrics[1], []attribute.KeyValue{
 					semconv.DBSystemNameRedis,
 					semconv.DBClientConnectionPoolName("10.1.1.1:6379/3"),
+					semconv.DBNamespace("3"),
+					semconv.ServerAddress("10.1.1.1"),
+					semconv.ServerPort(6379),
 					attribute.String("status", "error"),
 				})
 			},
@@ -446,6 +455,9 @@ func Test_clientHook_ProcessHook(t *testing.T) { //nolint:maintidx,gocognit //ta
 				assertUseTime(t, sm.Metrics[1], []attribute.KeyValue{
 					semconv.DBSystemNameRedis,
 					semconv.DBClientConnectionPoolName("10.1.1.1:6379/3"),
+					semconv.DBNamespace("3"),
+					semconv.ServerAddress("10.1.1.1"),
+					semconv.ServerPort(6379),
 					attribute.String("status", "error"),
 				})
 			},
@@ -494,6 +506,9 @@ func Test_clientHook_ProcessHook(t *testing.T) { //nolint:maintidx,gocognit //ta
 				assertUseTime(t, sm.Metrics[1], []attribute.KeyValue{
 					semconv.DBSystemNameRedis,
 					semconv.DBClientConnectionPoolName("10.1.1.1:6379/3"),
+					semconv.DBNamespace("3"),
+					semconv.ServerAddress("10.1.1.1"),
+					semconv.ServerPort(6379),
 					attribute.String("status", "ok"),
 				})
 			},
@@ -574,6 +589,9 @@ func Test_clientHook_ProcessHook(t *testing.T) { //nolint:maintidx,gocognit //ta
 				assertUseTime(t, sm.Metrics[1], []attribute.KeyValue{
 					semconv.DBSystemNameRedis,
 					semconv.DBClientConnectionPoolName("10.1.1.1:6379/3"),
+					semconv.DBNamespace("3"),
+					semconv.ServerAddress("10.1.1.1"),
+					semconv.ServerPort(6379),
 					attribute.String("status", "ok"),
 				})
 			},
@@ -675,6 +693,9 @@ func Test_clientHook_ProcessPipelineHook(t *testing.T) {
 				assertUseTime(t, sm.Metrics[1], []attribute.KeyValue{
 					semconv.DBSystemNameRedis,
 					semconv.DBClientConnectionPoolName("10.1.1.1:6379/3"),
+					semconv.DBNamespace("3"),
+					semconv.ServerAddress("10.1.1.1"),
+					semconv.ServerPort(6379),
 					attribute.String("status", "ok"),
 				})
 			},
@@ -730,6 +751,9 @@ func Test_clientHook_ProcessPipelineHook(t *testing.T) {
 				assertUseTime(t, sm.Metrics[1], []attribute.KeyValue{
 					semconv.DBSystemNameRedis,
 					semconv.DBClientConnectionPoolName("10.1.1.1:6379/3"),
+					semconv.DBNamespace("3"),
+					semconv.ServerAddress("10.1.1.1"),
+					semconv.ServerPort(6379),
 					attribute.String("status", "ok"),
 				})
 			},
