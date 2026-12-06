@@ -11,7 +11,7 @@ import (
 
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/attribute"
-	semconv "go.opentelemetry.io/otel/semconv/v1.43.0"
+	semconv "go.opentelemetry.io/otel/semconv/v1.45.0"
 
 	"github.com/redis/go-redis/v9"
 )
@@ -33,15 +33,16 @@ func commonPoolAttrs(conf *config, opt *redis.Options) attribute.Set {
 	attrs := append(conf.Attributes(), semconv.DBSystemNameRedis)
 	if opt != nil {
 		// https://opentelemetry.io/docs/specs/semconv/attributes-registry/db/#general-database-attributes
+		db := opt.DB
+		if conf.db != nil {
+			db = *conf.db
+		}
 		poolName := conf.poolName
 		if poolName == "" {
-			db := opt.DB
-			if conf.db != nil {
-				db = *conf.db
-			}
 			poolName = opt.Addr + "/" + strconv.Itoa(db)
 		}
-		attrs = append(attrs, semconv.DBClientConnectionPoolName(poolName))
+		attrs = append(attrs, semconv.DBClientConnectionPoolName(poolName), semconv.DBNamespace(strconv.Itoa(db)))
+		attrs = append(attrs, serverAttributes(opt.Addr)...)
 	}
 	return attribute.NewSet(attrs...)
 }

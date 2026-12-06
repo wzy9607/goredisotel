@@ -4,7 +4,7 @@
 [![codecov](https://codecov.io/gh/wzy9607/goredisotel/graph/badge.svg?token=VVMWEWOQFO)](https://codecov.io/gh/wzy9607/goredisotel)
 
 A fork of go-redis/extra/redisotel/v9 that follows
-[Semantic Conventions v1.43.0](https://github.com/open-telemetry/semantic-conventions/blob/v1.43.0/docs/database/README.md).
+[Semantic Conventions v1.45.0](https://github.com/open-telemetry/semantic-conventions/blob/v1.45.0/docs/db/README.md).
 
 ## Installation
 
@@ -70,7 +70,7 @@ Standard metrics:
 | `db.client.connection.count`       | UpDownCounter   | `{connection}` | Observed as a `ObservableUpDownCounter` |
 | `db.client.connection.idle.max`    | UpDownCounter   | `{connection}` | Observed as a `ObservableUpDownCounter` |
 | `db.client.connection.idle.min`    | UpDownCounter   | `{connection}` | Observed as a `ObservableUpDownCounter` |
-| `db.client.connection.max`         | UpDownCounter   | `{connection}` | Observed as a `ObservableUpDownCounter` |
+| `db.client.connection.limit`       | UpDownCounter   | `{connection}` | Observed as a `ObservableUpDownCounter` |
 | `db.client.connection.timeouts`    | Counter         | `{timeout}`    | Observed as a `ObservableCounter`       |
 | `db.client.connection.create_time` | Histogram       | `s`            |                                         |
 | `db.client.connection.use_time`    | Histogram       | `s`            |                                         |
