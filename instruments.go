@@ -10,12 +10,12 @@ import (
 // db.client.connection.create_time and db.client.connection.use_time are recorded using hooks.
 // todo custom redis.PoolStats Hits, Misses counters
 type poolStatsInstruments struct {
-	connCount           dbconv.ClientConnectionCountObservable
-	connIdleMax         dbconv.ClientConnectionIdleMaxObservable
-	connIdleMin         dbconv.ClientConnectionIdleMinObservable
-	connLmt             dbconv.ClientConnectionLimitObservable
+	connCount           metric.Int64ObservableUpDownCounter
+	connIdleMax         metric.Int64ObservableUpDownCounter
+	connIdleMin         metric.Int64ObservableUpDownCounter
+	connLmt             metric.Int64ObservableUpDownCounter
 	connPendingRequests metric.Int64UpDownCounter
-	connTimeouts        dbconv.ClientConnectionTimeoutsObservable
+	connTimeouts        metric.Int64ObservableCounter
 	connWaitTime        metric.Float64Histogram
 
 	connHitCount      metric.Int64ObservableCounter
@@ -115,12 +115,12 @@ func newPoolStatsInstruments(meter metric.Meter) (*poolStatsInstruments, error) 
 	}
 
 	return &poolStatsInstruments{
-		connCount:           connCount,
-		connIdleMax:         connIdleMax,
-		connIdleMin:         connIdleMin,
-		connLmt:             connLmt,
+		connCount:           connCount.Inst(),
+		connIdleMax:         connIdleMax.Inst(),
+		connIdleMin:         connIdleMin.Inst(),
+		connLmt:             connLmt.Inst(),
 		connPendingRequests: connPendingRequests.Inst(),
-		connTimeouts:        connTimeouts,
+		connTimeouts:        connTimeouts.Inst(),
 		connWaitTime:        connWaitTime.Inst(),
 		connHitCount:        connHitCount,
 		connMissCount:       connMissCount,
